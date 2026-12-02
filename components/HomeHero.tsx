@@ -1,37 +1,27 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Button } from "./ui";
-import { HeroGarden, Sun } from "./HeroGarden";
+import Image from "next/image";
+import { Reveal, Sticker } from "./ui";
 
-const spring = { type: "spring", stiffness: 90, damping: 18 } as const;
-
+/** Abertura da Home: obra de Gabriel N. na vertical, centralizada. */
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden pt-36 sm:pt-44">
-      <Sun className="pointer-events-none absolute right-[-30px] top-[76px] w-20 sm:right-[10%] sm:top-28 sm:w-32" />
-      <div className="mx-auto flex max-w-[832px] flex-col items-center px-4 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={spring}
-          className="max-w-[736px] font-display text-balance text-[clamp(2.6rem,7vw,4.5rem)] font-normal leading-[1.04] tracking-[-0.035em]"
-        >
-          Psicanálise e trabalho em grupo
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: 0.1 }}
-          className="mt-5 max-w-[800px] text-[16px] leading-relaxed tracking-[-0.01em] text-ink-soft"
-        >
-          Desde 2012, a Equipe Ponte pesquisa e realiza uma proposta clínica de tratamento direcionada a crianças, adolescentes e jovens adultos.
-        </motion.p>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.2 }} className="mt-8">
-          <Button href="/o-grupo">Conheça o grupo</Button>
-        </motion.div>
+    <section className="pt-28 sm:pt-36">
+      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+        <Reveal className="relative mx-auto w-full max-w-[520px]">
+          <div className="relative aspect-[1080/1439] overflow-hidden rounded-[32px] bg-white">
+            <Image
+              src="/img/obra-gabriel-n-vertical.jpg"
+              alt="Pintura abstrata de Gabriel N., na vertical, com traços em azul, vermelho, preto e amarelo sobre tela branca"
+              fill
+              priority
+              sizes="(min-width: 600px) 520px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <Sticker className="-bottom-4 right-6">Obra de Gabriel N.</Sticker>
+        </Reveal>
       </div>
-      <HeroGarden />
     </section>
   );
 }
