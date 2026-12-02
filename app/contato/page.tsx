@@ -15,15 +15,10 @@ export default function ContatoPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contato"
-        tone="mint"
-        title="Fale"
-        accent="conosco"
+        title="Contato"
         text={
           <>
-            A Equipe Ponte fica na <strong className="font-semibold text-ink">Rua Paris, 656 – Sumaré (CEP 01257-040)</strong>,
-            <br />
-            bem próximo ao metrô Vila Madalena.
+            A Equipe Ponte fica na <strong className="font-semibold text-ink">Rua Paris, 656, no bairro Sumaré</strong>, na cidade de <span className="whitespace-nowrap">São Paulo/SP</span>, bem próximo ao metrô Vila Madalena.
           </>
         }
       />

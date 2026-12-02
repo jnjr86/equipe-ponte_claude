@@ -56,7 +56,7 @@ export function HeaderEscuro() {
           href="/contato"
           className="ml-auto hidden whitespace-nowrap rounded-full bg-verde-01 px-5 py-2.5 text-[15px] font-bold text-ink transition-colors hover:bg-paper sm:inline-flex xl:ml-4"
         >
-          Fale conosco
+          Fale com a Equipe
         </Link>
 
         <button
