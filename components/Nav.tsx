@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
+import { HeaderEscuro } from "./HeaderEscuro";
 
 export function Nav() {
   const pathname = usePathname();
@@ -18,6 +19,9 @@ export function Nav() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Novo header escuro: por enquanto só na Home, para aprovação
+  if (pathname === "/") return <HeaderEscuro />;
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-6">
