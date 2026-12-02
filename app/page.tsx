@@ -25,14 +25,8 @@ export default function HomePage() {
 
       {/* Sobre a Ponte */}
       <section className="pt-20 sm:pt-28">
-        <Container className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-          <Reveal className="relative lg:sticky lg:top-36">
-            <div className="relative aspect-[1439/1080] overflow-hidden rounded-[32px] bg-white">
-              <Image src="/img/obra-gabriel-n.jpg" alt="Pintura abstrata com traços em azul, vermelho, preto e amarelo sobre tela branca" fill sizes="(min-width: 1024px) 540px, 100vw" className="object-contain" />
-            </div>
-            <Sticker className="-bottom-4 right-6">Obra de Gabriel N.</Sticker>
-          </Reveal>
-          <Reveal delay={0.1} className="hyphens-auto space-y-4 text-justify lg:hyphens-none text-[16px] leading-relaxed text-ink-soft" lang="pt-BR">
+        <Container>
+          <Reveal className="mx-auto max-w-3xl hyphens-auto space-y-4 text-justify lg:hyphens-none text-[16px] leading-relaxed text-ink-soft" lang="pt-BR">
             <p>
               <strong className="font-bold text-leaf">A EQUIPE PONTE,</strong> desde 2012, pesquisa e realiza uma proposta clínica de tratamento através da psicanálise e do trabalho em grupo direcionado a crianças, adolescentes e jovens adultos que apresentam sofrimento e/ou significativos impasses no laço social, nas relações consigo e com os outros. Muitas delas possuem diagnósticos que se enquadram no que a linguagem médica define como deficiências (de aprendizagem, deficit cognitivo, etc), síndromes (down, prader willi, rubinstein-taybi, etc), quadros neurológicos (epilepsia, paralisia cerebral, etc) ou diagnósticos psiquiátricos (transtorno do espectro autista, transtorno obsessivo-compulsivo, transtorno bipolar, TDAH, etc), e outras um acentuado sofrimento e dificuldade nos laços sem que possuam qualquer diagnóstico fechado; mas, de modo geral, possuem uma forma muito particular de se relacionarem com a vida.
             </p>
