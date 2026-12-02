@@ -24,7 +24,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden pb-10 pt-32 sm:pb-16 sm:pt-40">
-      <Sun className="pointer-events-none absolute -right-8 top-[76px] w-20 sm:right-[8%] sm:w-32" />
+      <Sun className="pointer-events-none absolute -right-8 top-[76px] w-20 sm:right-[8%] sm:top-24 sm:w-32" />
       <div className={`mx-auto flex flex-col items-center gap-5 px-4 text-center ${wideText ? "max-w-[1112px]" : "max-w-3xl"}`}>
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
