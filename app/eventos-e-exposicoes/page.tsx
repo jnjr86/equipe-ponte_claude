@@ -13,8 +13,6 @@ export default function EventosPage() {
   return (
     <>
       <PageHero
-        eyebrow="Eventos e Exposições"
-        tone="sage"
         title="Eventos e"
         accent="exposições"
       />

@@ -13,10 +13,8 @@ export default function TextosPage() {
   return (
     <>
       <PageHero
-        eyebrow="Textos e Publicações"
-        tone="sage"
-        title="Fundamentação"
-        accent="teórica"
+        title="Textos e"
+        accent="publicações"
         text="A fundamentação teórica para a construção desse trabalho ao redor do público-alvo em questão, das oficinas, assim como outros textos e publicações da equipe e seus membros."
       />
       <section>
