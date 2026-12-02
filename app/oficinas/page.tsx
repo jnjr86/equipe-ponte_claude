@@ -95,7 +95,7 @@ export default function OficinasPage() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] bg-white">
                   <Image src={o.photo} alt={o.alt} fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
                 </div>
-                <Sticker className={`-bottom-4 ${i % 2 ? "left-6" : "right-6"}`} rotate={i % 2 ? 5 : -5}>
+                <Sticker className={`-bottom-4 ${i % 2 ? "left-6" : "right-6"}`}>
                   Oficina de {o.name.toLowerCase()}
                 </Sticker>
               </Reveal>

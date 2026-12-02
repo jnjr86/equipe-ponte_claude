@@ -41,7 +41,7 @@ export default function EquipePage() {
                 />
               </div>
               <figcaption>
-                <Sticker rotate={-2} className="max-sm:relative max-sm:mx-3 max-sm:-mt-5 sm:-bottom-6 sm:right-6">
+                <Sticker className="max-sm:relative max-sm:mx-3 max-sm:-mt-5 sm:-bottom-6 sm:right-6">
                   Lista de presenças e ausências no grupo Ponte - Pedro M.
                 </Sticker>
               </figcaption>
@@ -56,7 +56,7 @@ export default function EquipePage() {
             <div className="relative aspect-[1170/596] overflow-hidden rounded-[32px] bg-white">
               <Image src="/img/equipe.jpg" alt="Os sete integrantes da Equipe Ponte lado a lado, sorrindo, diante de uma parede com pinturas" fill priority sizes="(min-width: 1120px) 1088px, 100vw" className="object-cover" />
             </div>
-            <Sticker rotate={-2} className="max-sm:relative max-sm:mx-3 max-sm:-mt-5 sm:-bottom-6 sm:right-6 sm:max-w-[640px]">{equipe.photoCredit}</Sticker>
+            <Sticker className="max-sm:relative max-sm:mx-3 max-sm:-mt-5 sm:-bottom-6 sm:right-6 sm:max-w-[640px]">{equipe.photoCredit}</Sticker>
           </Reveal>
           <Reveal className="mx-auto mt-14 max-w-3xl rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
             <p>

@@ -31,7 +31,7 @@ export default function GrupoPage() {
             <div className="relative aspect-square overflow-hidden rounded-[32px] bg-white">
               <Image src="/img/obra-pedro-m.jpg" alt="Desenho colorido de um grupo de pessoas lado a lado, cada uma de uma cor" fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
             </div>
-            <Sticker className="-bottom-4 left-6" rotate={5}>
+            <Sticker className="-bottom-4 left-6">
               Obra de Pedro M.
             </Sticker>
           </Reveal>

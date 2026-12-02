@@ -135,12 +135,12 @@ export function Reveal({
   );
 }
 
-/** Adesivo inclinado sobre fotos ("muddy hands welcome" no Lilo). */
-export function Sticker({ children, className = "", rotate = -6 }: { children: ReactNode; className?: string; rotate?: number }) {
+/** Adesivo (legenda) sobre fotos ("muddy hands welcome" no Lilo). */
+export function Sticker({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.span
-      initial={{ opacity: 0, scale: 0.6, rotate: rotate - 12 }}
-      whileInView={{ opacity: 1, scale: 1, rotate }}
+      initial={{ opacity: 0, scale: 0.6, rotate: -12 }}
+      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
       viewport={{ once: true }}
       transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.3 }}
       className={`absolute inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[13px] font-medium text-ink shadow-[0_8px_24px_-8px_rgba(8,30,41,0.35)] ${className}`}
