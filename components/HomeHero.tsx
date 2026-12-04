@@ -3,19 +3,19 @@
 import Image from "next/image";
 import { Reveal, Sticker } from "./ui";
 
-/** Abertura da Home: obra de Gabriel N. na vertical, centralizada. */
+/** Abertura da Home: obra de Gabriel N., na largura do texto abaixo. */
 export function HomeHero() {
   return (
     <section className="pt-28 sm:pt-36">
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        <Reveal className="relative mx-auto w-full max-w-[520px]">
-          <div className="relative aspect-[1080/1439] overflow-hidden rounded-[32px] bg-white">
+        <Reveal className="relative mx-auto w-full max-w-3xl">
+          <div className="relative aspect-[2000/1480] overflow-hidden rounded-[32px] bg-white">
             <Image
-              src="/img/obra-gabriel-n-vertical.jpg"
-              alt="Pintura abstrata de Gabriel N., na vertical, com traços em azul, vermelho, preto e amarelo sobre tela branca"
+              src="/img/obra-gabriel-n-home.jpg"
+              alt="Pintura de Gabriel N. com traços e pequenas figuras em azul, vermelho, preto e amarelo sobre tela branca"
               fill
               priority
-              sizes="(min-width: 600px) 520px, 100vw"
+              sizes="(min-width: 800px) 768px, 100vw"
               className="object-cover"
             />
           </div>
