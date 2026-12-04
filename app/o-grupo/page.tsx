@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function GrupoPage() {
   return (
     <>
-      <PageHero eyebrow="O Grupo" tone="sage" title="Quartas e sextas," accent="três horas juntos" text={
+      <PageHero title="O Grupo" text={
           <>
             {grupo.schedule.split("feiras. ")[0]}feiras.
             <br />
