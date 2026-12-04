@@ -37,7 +37,7 @@ export function HeaderEscuro() {
 
         <ul className="ml-auto hidden items-center gap-1 xl:flex">
           {nav.slice(1).filter((item) => item.href !== "/contato").map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>
                 <Link
@@ -88,8 +88,8 @@ export function HeaderEscuro() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
-                    className={`block rounded-2xl px-4 py-3 text-[17px] ${pathname === item.href ? "text-verde-01" : "text-paper/90 hover:bg-white/10"}`}
+                    aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
+                    className={`block rounded-2xl px-4 py-3 text-[17px] ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "text-verde-01" : "text-paper/90 hover:bg-white/10"}`}
                   >
                     {item.label}
                   </Link>

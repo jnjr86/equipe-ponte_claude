@@ -72,12 +72,12 @@ export default function OficinasPage() {
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {oficinas.map((o, i) => (
               <Reveal key={o.id} delay={i * 0.05}>
-                <a href={`#${o.id}`} className="group block rounded-3xl bg-white p-2.5 pb-4 text-center transition-transform hover:-translate-y-1.5 hover:rotate-[-1.5deg]">
+                <Link href={`/oficinas/${o.id}`} className="group block rounded-3xl bg-white p-2.5 pb-4 text-center transition-transform hover:-translate-y-1.5 hover:rotate-[-1.5deg]">
                   <span className="relative block aspect-square overflow-hidden rounded-2xl">
                     <Image src={o.photo} alt="" fill sizes="220px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   </span>
                   <span className="mt-3 block text-[15px] font-medium">{o.name}</span>
-                </a>
+                </Link>
               </Reveal>
             ))}
           </div>
