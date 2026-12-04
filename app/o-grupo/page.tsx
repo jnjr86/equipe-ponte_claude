@@ -46,9 +46,7 @@ export default function GrupoPage() {
             </p>
             <p>
               Mas e quando os pacientes falam muito pouco ou não falam? E quando alguns não circulam facilmente nesse laço social tão importante para sua própria constituição e avanços subjetivos? Nesses casos o grupo se torna um instrumento de tratamento importante. Não nos constituímos sozinhos, mas a partir do outro e com o outro. Estar no laço social é, portanto, uma construção. Em casos que percebemos a dificuldade de estar e trocar com os outros, o dispositivo grupal se faz uma intervenção em ato. É a partir dele que surgem os impasses de se fazer escutar e de escutar os outros, de esperar o tempo de outra pessoa e de articular o desejo de um com o outro em uma proposta em comum. Muitas vezes, a fantasia de um toca a fantasia de outro, que permite que ela também apareça, como em outras vezes o limite de um serve como barreira para o outro.{" "}
-              <span className="font-semibold text-ink">
-                Vemos então dois movimentos: o tratamento pelo coletivo sustenta a particularização de cada um, assim como faz a ponte para que, a partir do seu mundo particular, o sujeito possa sustentar uma presença em grupo.
-              </span>
+              Vemos então dois movimentos: o tratamento pelo coletivo sustenta a particularização de cada um, assim como faz a ponte para que, a partir do seu mundo particular, o sujeito possa sustentar uma presença em grupo.
             </p>
             <p>
               Para entender um pouco mais de cada oficina e o que elas têm a oferecer para um tratamento em saúde mental a partir da clínica psicanalítica, entre no link{" "}
