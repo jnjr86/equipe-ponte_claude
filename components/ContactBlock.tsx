@@ -8,14 +8,17 @@ export function ContactBlock({
   accent = "conosco",
   text = "Se você tem interesse em falar conosco, acesse o link contato para nos enviar um e-mail ou entre em contato por meio dos telefones e redes sociais.",
   showButton = true,
+  className = "mt-24 sm:mt-32",
 }: {
   title?: string;
   accent?: string;
   text?: string;
   showButton?: boolean;
+  /** Espaço acima do bloco. */
+  className?: string;
 }) {
   return (
-    <section className="mt-24 sm:mt-32">
+    <section className={className}>
       <Container>
         <Reveal className="flex flex-col items-center gap-5 rounded-[32px] bg-ink px-6 py-14 text-center sm:px-10 sm:py-20">
           <h2 className="font-display text-[clamp(2rem,4.4vw,3.1rem)] font-normal leading-[1.1] tracking-[-0.035em] text-paper">

@@ -17,7 +17,7 @@ export default function HomePage() {
       <HomeHero />
 
       {/* Sobre a Ponte */}
-      <section className="pt-20 sm:pt-28">
+      <section className="pt-12 sm:pt-14">
         <Container>
           <Reveal className="mx-auto max-w-3xl hyphens-auto space-y-4 text-justify lg:hyphens-none text-[16px] leading-relaxed text-ink-soft" lang="pt-BR">
             <p>
@@ -59,7 +59,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <ContactBlock />
+      <ContactBlock className="mt-12 sm:mt-16" />
     </>
   );
 }
