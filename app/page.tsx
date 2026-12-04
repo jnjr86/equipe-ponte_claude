@@ -5,7 +5,7 @@ import { Container, Reveal } from "@/components/ui";
 
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="font-semibold text-leaf underline decoration-leaf/40 underline-offset-4 transition-colors hover:decoration-leaf">
+    <Link href={href} className="font-bold text-leaf underline decoration-leaf/40 underline-offset-4 transition-colors hover:decoration-leaf">
       {children}
     </Link>
   );
