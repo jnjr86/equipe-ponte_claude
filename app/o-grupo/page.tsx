@@ -13,17 +13,7 @@ export const metadata: Metadata = {
 export default function GrupoPage() {
   return (
     <>
-      <PageHero title="O Grupo" text={
-          <>
-            {grupo.schedule.split("feiras. ")[0]}feiras.
-            <br />
-            {grupo.schedule.split("feiras. ")[1].split("expressiva ")[0]}expressiva
-            <br />
-            {grupo.schedule.split("expressiva ")[1]}
-          </>
-        }
-        wideText
-      />
+      <PageHero title="O Grupo" />
 
       <section>
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
