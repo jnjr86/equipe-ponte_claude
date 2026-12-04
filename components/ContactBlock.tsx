@@ -8,7 +8,7 @@ export function ContactBlock({
   accent = "conosco",
   text = "Se você tem interesse em falar conosco, acesse o link contato para nos enviar um e-mail ou entre em contato por meio dos telefones e redes sociais.",
   showButton = true,
-  className = "mt-24 sm:mt-32",
+  className = "mt-12 sm:mt-16",
 }: {
   title?: string;
   accent?: string;

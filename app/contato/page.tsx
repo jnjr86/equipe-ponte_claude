@@ -34,7 +34,7 @@ export default function ContatoPage() {
         </Container>
       </section>
 
-      <section className="pt-16 sm:pt-24">
+      <section className="pt-12 sm:pt-16">
         <Container className="grid items-stretch gap-4 lg:grid-cols-2">
           <Reveal delay={0.1} className="rounded-3xl bg-white p-6 sm:p-8 lg:order-2">
             <h2 className="font-display text-[26px] font-bold tracking-[-0.02em]">Escreva para nós</h2>

@@ -26,7 +26,7 @@ export default function EquipePage() {
     <>
       <PageHero eyebrow="A Equipe" tone="mist" title="Quem faz" accent="a Ponte" />
 
-      <section className="pb-16 sm:pb-24">
+      <section>
         <Container>
           <Reveal>
             <figure className="relative mx-auto max-w-[880px]">
@@ -50,7 +50,7 @@ export default function EquipePage() {
         </Container>
       </section>
 
-      <section>
+      <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="relative">
             <div className="relative aspect-[1170/596] overflow-hidden rounded-[32px] bg-white">
@@ -74,7 +74,7 @@ export default function EquipePage() {
         </Container>
       </section>
 
-      <section className="pt-16 sm:pt-24">
+      <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
             <Title accent="sete coordenadores:">Atualmente, a equipe conta com</Title>

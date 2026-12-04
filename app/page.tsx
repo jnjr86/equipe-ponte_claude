@@ -59,7 +59,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <ContactBlock className="mt-12 sm:mt-16" />
+      <ContactBlock />
     </>
   );
 }

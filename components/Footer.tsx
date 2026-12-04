@@ -13,7 +13,7 @@ const social = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-paper">
+    <footer className="mt-12 sm:mt-16 bg-ink text-paper">
       <div className="mx-auto max-w-[1120px] px-4 pb-8 pt-10 sm:px-6 sm:pt-12">
         <div className="flex items-start justify-between gap-6">
           <Link href="/" aria-label="Equipe Ponte — início">

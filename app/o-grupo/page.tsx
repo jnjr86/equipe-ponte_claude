@@ -42,7 +42,7 @@ export default function GrupoPage() {
         </Container>
       </section>
 
-      <section className="pt-24 sm:pt-32">
+      <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="mx-auto flex max-w-[800px] flex-col items-center gap-4 text-center">
             <Eyebrow tone="tide">Por que em grupo?</Eyebrow>

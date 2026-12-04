@@ -63,7 +63,7 @@ export default function OficinasPage() {
       </section>
 
       {/* Mini fotos que levam a cada oficina */}
-      <section className="pt-24 sm:pt-32">
+      <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
             <Eyebrow>Cada oficina</Eyebrow>
