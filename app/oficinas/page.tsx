@@ -37,7 +37,7 @@ export default function OficinasPage() {
             </div>
             <Sticker className="-bottom-4 right-6">Obra de Bianca T.</Sticker>
           </Reveal>
-          <Reveal delay={0.1} className="flex w-full max-w-3xl flex-col gap-4 rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
+          <Reveal delay={0.1} className="flex w-full max-w-3xl flex-col gap-4 rounded-3xl bg-white p-6 text-justify hyphens-auto lg:hyphens-none text-[15px] leading-relaxed text-ink-soft sm:p-8">
             <h2 className="text-[22px] tracking-[-0.03em] text-ink">{oficinasIntro.title}</h2>
             <p>{p1}</p>
             <p>{p2}</p>
