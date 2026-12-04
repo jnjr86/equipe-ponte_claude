@@ -51,7 +51,7 @@ export default function EquipePage() {
 
       <section className="pt-12 sm:pt-16">
         <Container>
-          <Reveal className="mx-auto max-w-3xl rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
+          <Reveal className="mx-auto max-w-3xl hyphens-auto text-justify text-[16px] leading-relaxed text-ink-soft lg:hyphens-none">
             <p>
               A Ponte surgiu em 2012 e teve, desde o início, sua equipe formada por psicanalistas graduadas em Psicologia e que trabalham por meio de diferentes dispositivos: análise (terapia) em consultório, acompanhamento terapêutico e atendimento em grupo, sendo este último o trabalho específico da Equipe Ponte, conforme melhor explicitado nos outros links do site o{" "}
               <Link href="/o-grupo" className="font-bold text-leaf underline decoration-leaf/40 underline-offset-4 transition-colors hover:decoration-leaf">
@@ -67,7 +67,7 @@ export default function EquipePage() {
         </Container>
       </section>
 
-      <section className="pt-12 sm:pt-16">
+      <section className="pt-10 sm:pt-12">
         <Container>
           <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
             <Title accent="sete coordenadores:">Atualmente, a equipe conta com</Title>
