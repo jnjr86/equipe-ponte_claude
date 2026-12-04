@@ -94,12 +94,14 @@ export default function EquipePage() {
             </div>
             <Sticker className="max-sm:relative max-sm:mx-3 max-sm:-mt-5 sm:-bottom-6 sm:right-6 sm:max-w-[640px]">{equipe.photoCredit}</Sticker>
           </Reveal>
-          <Reveal className="mx-auto mt-14 max-w-3xl space-y-4 rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
-            <p>{equipe.partners}</p>
+          <Reveal className="mx-auto mt-14 max-w-3xl space-y-4 hyphens-auto text-justify text-[16px] leading-relaxed text-ink-soft lg:hyphens-none">
+            <p>
+              A Equipe conta também com algumas parcerias (semestrais e/ou anuais) de estagiários de faculdades de Psicologia da cidade de São Paulo e de mestrandos da USP.
+            </p>
             <p>
               Para entrar em contato conosco clique no link{" "}
-              <Link href="/contato" className="font-medium text-leaf underline underline-offset-4">
-                contato
+              <Link href="/contato" className="font-bold text-leaf underline decoration-leaf/40 underline-offset-4 transition-colors hover:decoration-leaf">
+                CONTATO
               </Link>{" "}
               e escreva para nós ou entre em nossas páginas nas redes sociais.
             </p>
