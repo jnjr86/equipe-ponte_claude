@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   description: "A Ponte surgiu em 2012 e tem sua equipe formada por psicanalistas graduadas em Psicologia.",
 };
 
-const avatars = ["bg-verde-01 text-ink", "bg-cinza-02 text-ink", "bg-verde-02 text-paper", "bg-mint text-ink", "bg-ink text-paper", "bg-tide text-ink", "bg-leaf text-paper"];
 
 const initials = (name: string) =>
   name
@@ -77,7 +76,7 @@ export default function EquipePage() {
             {equipe.members.map((m, i) => (
               <Reveal key={m.name} delay={(i % 3) * 0.07}>
                 <article className="flex h-full items-start gap-4 rounded-3xl bg-white p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6">
-                  <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[17px] font-semibold ${avatars[i]}`} aria-hidden>
+                  <span className={`grid size-14 shrink-0 place-items-center rounded-full text-[17px] font-semibold bg-verde-01 text-ink`} aria-hidden>
                     {initials(m.name)}
                   </span>
                   <div>
