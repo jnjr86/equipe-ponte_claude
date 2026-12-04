@@ -109,7 +109,7 @@ export default function EquipePage() {
         </Container>
       </section>
 
-      <ContactBlock />
+      <ContactBlock className="mt-16 sm:mt-24" />
     </>
   );
 }
