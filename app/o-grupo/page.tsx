@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactBlock } from "@/components/ContactBlock";
 import { PageHero } from "@/components/PageHero";
-import { Button, Container, Eyebrow, Reveal, Sticker, Title } from "@/components/ui";
+import { Button, Container, Reveal, Sticker, Title } from "@/components/ui";
 import { grupo } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -35,12 +35,7 @@ export default function GrupoPage() {
       <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="mx-auto flex max-w-[800px] flex-col items-center gap-4 text-center">
-            <Eyebrow tone="tide">Por que em grupo?</Eyebrow>
-            <Title accent="com o outro">
-              Não nos constituímos sozinhos,
-              <br />
-              mas a partir do outro e
-            </Title>
+            <Title>Por que em Grupo?</Title>
           </Reveal>
           <Reveal className="mx-auto mt-12 max-w-3xl space-y-4 rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
             {grupo.why.map((p, i) => (
