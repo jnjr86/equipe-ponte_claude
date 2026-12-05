@@ -36,7 +36,7 @@ export default function GrupoPage() {
       <section className="pt-12 sm:pt-16">
         <Container>
           <Reveal className="mx-auto flex max-w-[800px] flex-col items-center gap-4 text-center">
-            <Title>Por que em Grupo?</Title>
+            <Title><span className="text-leaf">Por que em Grupo?</span></Title>
           </Reveal>
           <Reveal className="mx-auto mt-8 max-w-3xl space-y-4 hyphens-auto text-justify text-[16px] leading-relaxed text-ink-soft sm:mt-10 lg:hyphens-none">
             <p>Sabemos que a psicanálise surgiu do encontro entre dois, o analista e o analisante.</p>
