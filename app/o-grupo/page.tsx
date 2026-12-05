@@ -4,11 +4,10 @@ import Link from "next/link";
 import { ContactBlock } from "@/components/ContactBlock";
 import { PageHero } from "@/components/PageHero";
 import { Container, Reveal, Sticker, Title } from "@/components/ui";
-import { grupo } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "O Grupo",
-  description: "O grupo funciona em dois dias semanais, com uma sequência de oficinas que conversam entre si.",
+  description: "O grupo acontece uma vez na semana, às sextas-feiras, em um encontro de três horas com uma sequência de oficinas que conversam entre si.",
 };
 
 export default function GrupoPage() {
@@ -17,18 +16,31 @@ export default function GrupoPage() {
       <PageHero title="O Grupo" />
 
       <section>
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <Reveal className="relative">
-            <div className="relative aspect-square overflow-hidden rounded-[32px] bg-white">
-              <Image src="/img/obra-pedro-m.jpg" alt="Desenho colorido de um grupo de pessoas lado a lado, cada uma de uma cor" fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
+        <Container>
+          <Reveal className="relative mx-auto w-full max-w-3xl">
+            <div className="relative aspect-[1240/654] overflow-hidden rounded-[32px] bg-white">
+              <Image src="/img/obra-pedro-m-horizontal.jpg" alt="Desenho colorido de um grupo de pessoas lado a lado, cada uma de uma cor" fill priority sizes="(min-width: 800px) 768px, 100vw" className="object-cover" />
             </div>
-            <Sticker className="-bottom-4 left-6">
-              Obra de Pedro M.
-            </Sticker>
+            <Sticker className="-bottom-4 right-6">Obra de Pedro M.</Sticker>
           </Reveal>
-          <Reveal delay={0.1} className="flex flex-col gap-4 rounded-3xl bg-white p-6 text-[15px] leading-relaxed text-ink-soft sm:p-8">
-            <p>{grupo.history}</p>
-            <p>{grupo.reference}</p>
+        </Container>
+      </section>
+
+      <section className="pt-12 sm:pt-14">
+        <Container>
+          <Reveal className="mx-auto max-w-3xl space-y-4 hyphens-auto text-justify text-[16px] leading-relaxed text-ink-soft lg:hyphens-none">
+            <p>
+              O grupo funciona no formato atual desde o segundo semestre de 2019, mas já teve o número de encontros semanais modificado a depender da necessidade do grupo e/ou de cada participante. Atualmente, o grupo acontece uma vez na semana, nas sextas-feiras em um encontro com três horas de duração e uma sequência de oficinas diferentes (pintura, teatro, música, dança e culinária) e que conversam entre si no que promovem de abertura expressiva para o aprofundamento e desdobramento de aspectos subjetivos de cada participante.
+            </p>
+            <p>
+              Entre 2013 e 2019, a equipe realizou um trabalho grupal com crianças e pré-adolescentes, através dos pilares da inclusão, saída em grupo pela cidade e encontro entre pares. Isso nos levou até a invenção deste novo espaço de trabalho, agora com tempo de encontro ampliado, sequência entre as atividades em um espaço fixo desenvolvido especialmente para a realização das oficinas. Isso só é possível de ser realizado a partir da presença do psicanalista que, com sua escuta e intervenções, permite e promove que o sujeito se expresse e se experimente de forma mais expandida, no sentido de aproveitar ao máximo o que cada um dos instrumentos artísticos têm a oferecer para o trabalho de subjetivação e avanços terapêuticos direcionados às dificuldades e demandas de cada um.
+            </p>
+            <p>
+              Ainda que a circulação na cidade e as saídas possam fazer parte de forma secundária desse espaço quando se fizerem complementares às direções de tratamento em cada caso, o trabalho pelas oficinas visa que o grupo seja um espaço de referência para um público-alvo que enfrenta importantes desafios no laço com os outros, com o próprio corpo e com a linguagem.
+            </p>
+            <p>
+              Nesse sentido, é importante que haja constância, continuidade, sequência e tempo juntos em um processo coletivo de acesso às particularidades do mundo subjetivo de cada um, de modo a ser expresso para o mundo externo em um lugar que promova troca e avanço.
+            </p>
           </Reveal>
         </Container>
       </section>
