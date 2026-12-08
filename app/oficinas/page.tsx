@@ -7,6 +7,7 @@ import { Container, Eyebrow, Reveal, Sticker, Title } from "@/components/ui";
 import { oficinas, oficinasIntro } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/oficinas" },
   title: "Oficinas",
   description: "Culinária, pintura, música, dança e teatro: as oficinas artísticas e terapêuticas da Equipe Ponte.",
 };

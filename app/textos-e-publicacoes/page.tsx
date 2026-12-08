@@ -5,6 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { Container, Reveal } from "@/components/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/textos-e-publicacoes" },
   title: "Textos e Publicações",
   description: "Textos e publicações da Equipe Ponte e de seus membros.",
 };

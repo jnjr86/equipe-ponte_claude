@@ -7,6 +7,7 @@ import { Container, Reveal, Sticker } from "@/components/ui";
 import { contact } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contato" },
   title: "Contato",
   description: "A Equipe Ponte fica na rua Paris, 656 – Sumaré, São Paulo, bem próximo ao metrô Vila Madalena.",
 };

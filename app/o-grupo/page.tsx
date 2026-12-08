@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { Container, Reveal, Sticker, Title } from "@/components/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/o-grupo" },
   title: "O Grupo",
   description: "O grupo acontece uma vez na semana, às sextas-feiras, em um encontro de três horas com uma sequência de oficinas que conversam entre si.",
 };

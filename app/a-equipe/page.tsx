@@ -7,6 +7,7 @@ import { Container, Reveal, Sticker, Title } from "@/components/ui";
 import { equipe } from "@/lib/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/a-equipe" },
   title: "A Equipe",
   description: "A Ponte surgiu em 2012 e tem sua equipe formada por psicanalistas graduadas em Psicologia.",
 };
