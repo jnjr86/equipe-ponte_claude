@@ -11,7 +11,7 @@ type PaginaEventos = { titulo: string; subtitulo?: string; descricao_seo: string
 const pagina = () => readContent<PaginaEventos>("paginas/eventos-e-exposicoes.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "Eventos e Exposições", description: pagina().descricao_seo };
+  return { title: "Eventos e Exposições", description: pagina().descricao_seo, alternates: { canonical: "/eventos-e-exposicoes" } };
 }
 
 export default function EventosPage() {

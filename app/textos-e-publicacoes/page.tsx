@@ -10,7 +10,7 @@ type PaginaTextos = { titulo: string; subtitulo?: string; descricao_seo: string;
 const pagina = () => readContent<PaginaTextos>("paginas/textos-e-publicacoes.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "Textos e Publicações", description: pagina().descricao_seo };
+  return { title: "Textos e Publicações", description: pagina().descricao_seo, alternates: { canonical: "/textos-e-publicacoes" } };
 }
 
 export default function TextosPage() {

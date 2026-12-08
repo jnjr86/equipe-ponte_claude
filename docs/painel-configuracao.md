@@ -21,6 +21,12 @@
   - Cada rascunho vira uma branch `cms/...` com pull request, e a Netlify gera uma prévia.
   - Ao publicar, o Decap faz o merge na `main`. Netlify e Vercel fazem o deploy automaticamente.
 
+## Domínio
+
+- Endereço oficial: **https://www.equipeponte.com.br** (domínio principal na Netlify; `equipeponte.com.br` redireciona para o `www`).
+- DNS na Locaweb (nameservers da Locaweb): registro A `@` → `75.2.60.5` e CNAME `www` → `equipe-ponte-claude.netlify.app`. Certificado HTTPS gratuito (Let's Encrypt), renovado pela Netlify.
+- No código: `lib/site.ts` (canonical, Open Graph, `sitemap.xml` e `robots.txt`). O `/admin` fica fora do Google.
+
 ## Autenticação
 
 - **Login:** GitHub via **provedor OAuth da Netlify** (`base_url: https://api.netlify.com`).
@@ -34,7 +40,7 @@
 1. **Criar o OAuth App:**
    - Caminho: Settings → Developer settings → OAuth Apps → New OAuth App.
    - Application name: `Painel Equipe Ponte`
-   - Homepage URL: `https://equipe-ponte-claude.netlify.app`
+   - Homepage URL: `https://www.equipeponte.com.br`
    - Authorization callback URL: `https://api.netlify.com/auth/done`
    - Depois, gerar um **Client secret** e guardar o Client ID e o secret.
 2. **Dar acesso à cliente:** convidar a conta GitHub dela como colaboradora do repositório `jnjr86/equipe-ponte_claude`, com permissão **Write** (repositório → Settings → Collaborators).

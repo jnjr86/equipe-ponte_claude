@@ -20,7 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const o = getOficinas().find((x) => x.slug === id);
   if (!o) return {};
-  return { title: `Oficina de ${o.nome.toLowerCase()}`, description: plainText(o.texto.split(/\n{2,}/)[0]).slice(0, 155) };
+  return {
+    title: `Oficina de ${o.nome.toLowerCase()}`,
+    description: plainText(o.texto.split(/\n{2,}/)[0]).slice(0, 155),
+    alternates: { canonical: `/oficinas/${o.slug}` },
+  };
 }
 
 /** Página individual de cada oficina: foto, legenda e texto. */

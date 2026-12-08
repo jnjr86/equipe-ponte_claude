@@ -12,7 +12,7 @@ type PaginaContato = { titulo: string; subtitulo?: string; descricao_seo: string
 const pagina = () => readContent<PaginaContato>("paginas/contato.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "Contato", description: pagina().descricao_seo };
+  return { title: "Contato", description: pagina().descricao_seo, alternates: { canonical: "/contato" } };
 }
 
 export default function ContatoPage() {

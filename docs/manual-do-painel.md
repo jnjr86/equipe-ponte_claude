@@ -4,7 +4,7 @@ Este painel serve para editar os textos, as imagens e as informações do site, 
 
 ## 1. Entrar no painel
 
-1. Abra **https://equipe-ponte-claude.netlify.app/admin**.
+1. Abra **https://www.equipeponte.com.br/admin**.
 2. Clique em **Entrar com o GitHub** e use a sua conta do GitHub.
 3. Na primeira vez, o GitHub pede para autorizar o "Painel Equipe Ponte". Clique em **Authorize**.
 

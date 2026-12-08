@@ -11,6 +11,7 @@ backend:
   # Durante os testes o painel grava na branch cms-decap. Ao publicar, trocar para: main
   branch: cms-decap
   base_url: https://api.netlify.com
+  # Identificador do projeto na Netlify (usado só no login); o site em si fica em www.equipeponte.com.br
   site_domain: equipe-ponte-claude.netlify.app
   commit_messages:
     create: "Painel: cria {{collection}} “{{slug}}”"
@@ -26,8 +27,8 @@ publish_mode: editorial_workflow
 show_preview_links: true
 locale: pt
 
-site_url: https://equipe-ponte-claude.netlify.app
-display_url: https://equipe-ponte-claude.netlify.app
+site_url: https://www.equipeponte.com.br
+display_url: https://www.equipeponte.com.br
 logo_url: /img/logo-circulo.png
 
 # Imagens enviadas pelo painel (as atuais do site já estão nesta pasta)

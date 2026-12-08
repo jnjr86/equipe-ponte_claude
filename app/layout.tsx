@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import localFont from "next/font/local";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
@@ -19,6 +20,10 @@ const cabinet = localFont({
 });
 
 export const metadata: Metadata = {
+  // Endereço oficial: links relativos (canonical, Open Graph) são montados a partir dele
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Equipe Ponte" },
   title: {
     default: "Equipe Ponte — psicanálise e trabalho em grupo",
     template: "%s — Equipe Ponte",

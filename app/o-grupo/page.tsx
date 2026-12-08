@@ -10,7 +10,7 @@ type PaginaGrupo = { titulo: string; descricao_seo: string; imagem: Imagem; text
 const pagina = () => readContent<PaginaGrupo>("paginas/o-grupo.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "O Grupo", description: pagina().descricao_seo };
+  return { title: "O Grupo", description: pagina().descricao_seo, alternates: { canonical: "/o-grupo" } };
 }
 
 export default function GrupoPage() {

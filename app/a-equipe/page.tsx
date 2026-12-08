@@ -18,7 +18,7 @@ type PaginaEquipe = {
 const pagina = () => readContent<PaginaEquipe>("paginas/a-equipe.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "A Equipe", description: pagina().descricao_seo };
+  return { title: "A Equipe", description: pagina().descricao_seo, alternates: { canonical: "/a-equipe" } };
 }
 
 

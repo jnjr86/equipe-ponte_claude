@@ -24,7 +24,7 @@ type PaginaOficinas = {
 const pagina = () => readContent<PaginaOficinas>("paginas/oficinas.json");
 
 export function generateMetadata(): Metadata {
-  return { title: "Oficinas", description: pagina().descricao_seo };
+  return { title: "Oficinas", description: pagina().descricao_seo, alternates: { canonical: "/oficinas" } };
 }
 
 export default function OficinasPage() {
