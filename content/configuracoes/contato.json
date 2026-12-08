@@ -1,0 +1,18 @@
+{
+  "email": "equipeponte@gmail.com",
+  "endereco": "Rua Paris, 656 – Sumaré",
+  "cep": "CEP 01257-040 · São Paulo",
+  "como_chegar": "Bem próximo ao metrô Vila Madalena",
+  "endereco_rodape": "Rua Paris, 656 – Sumaré · São Paulo",
+  "endereco_mapa": "Rua Paris, 656 - Sumaré, São Paulo - SP, 01257-040",
+  "telefones": [
+    {
+      "numero": "(11) 98769-8769"
+    },
+    {
+      "numero": "(11) 97545-8066"
+    }
+  ],
+  "facebook": "https://www.facebook.com/equipeponte/",
+  "instagram": "https://www.instagram.com/equipeponte/"
+}

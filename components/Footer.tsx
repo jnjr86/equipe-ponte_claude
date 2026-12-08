@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, nav } from "@/lib/content";
+import { contact } from "@/lib/contato";
+import { nav } from "@/lib/content";
 import { SocialEmail, SocialFacebook, SocialInstagram } from "./Icons";
 import { WhatsAppMenu } from "./WhatsAppMenu";
 import { BackToTop } from "./BackToTop";
@@ -36,7 +37,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center gap-4 border-t border-paper/20 pt-6 sm:grid sm:grid-cols-[1fr_auto_1fr]">
           <p className="text-[13px] text-paper/70 sm:justify-self-start">© {new Date().getFullYear()} Equipe Ponte</p>
-          <p className="text-center text-[13px] text-paper/70">Rua Paris, 656 – Sumaré · São Paulo</p>
+          <p className="text-center text-[13px] text-paper/70">{contact.footerAddress}</p>
           <ul className="flex items-center gap-4 sm:justify-self-end">
             {social.map(({ href, label, Icon }, i) => (
               <li key={href} className="flex items-center gap-4">

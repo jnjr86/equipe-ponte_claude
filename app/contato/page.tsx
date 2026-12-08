@@ -3,33 +3,34 @@ import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { IconMail, IconPhone, IconPin, IconTrain } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
+import { RichInline } from "@/components/RichText";
 import { Container, Reveal, Sticker } from "@/components/ui";
-import { contact } from "@/lib/content";
+import { readContent, type Imagem } from "@/lib/cms";
+import { contact } from "@/lib/contato";
 
-export const metadata: Metadata = {
-  title: "Contato",
-  description: "A Equipe Ponte fica na rua Paris, 656 – Sumaré, São Paulo, bem próximo ao metrô Vila Madalena.",
-};
+type PaginaContato = { titulo: string; subtitulo?: string; descricao_seo: string; imagem: Imagem; titulo_formulario: string };
+const pagina = () => readContent<PaginaContato>("paginas/contato.json");
+
+export function generateMetadata(): Metadata {
+  return { title: "Contato", description: pagina().descricao_seo };
+}
 
 export default function ContatoPage() {
+  const p = pagina();
   return (
     <>
       <PageHero
-        title="Contato"
-        text={
-          <>
-            A Equipe Ponte fica na <strong className="font-semibold text-ink">Rua Paris, 656, no bairro Sumaré</strong>, na cidade de <span className="whitespace-nowrap">São Paulo/SP</span>, bem próximo ao metrô Vila Madalena.
-          </>
-        }
+        title={p.titulo}
+        text={p.subtitulo ? <RichInline md={p.subtitulo} /> : undefined}
       />
 
       <section>
         <Container>
           <Reveal className="relative">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[32px] bg-ink">
-              <Image src="/img/sarau-2025.jpg" alt="Sarau à noite em um quintal: três pessoas se apresentam diante de um pano vermelho com a palavra Sarau, enquanto o público assiste" fill priority sizes="(min-width: 1120px) 1088px, 100vw" className="object-cover" />
+              <Image src={p.imagem.arquivo} alt={p.imagem.descricao} fill priority sizes="(min-width: 1120px) 1088px, 100vw" className="object-cover" />
             </div>
-            <Sticker className="-bottom-4 right-6">Sarau da Equipe Ponte em 2025</Sticker>
+            {p.imagem.legenda ? <Sticker className="-bottom-4 right-6">{p.imagem.legenda}</Sticker> : null}
           </Reveal>
         </Container>
       </section>
@@ -37,7 +38,7 @@ export default function ContatoPage() {
       <section className="pt-12 sm:pt-16">
         <Container className="grid items-stretch gap-4 lg:grid-cols-2">
           <Reveal delay={0.1} className="rounded-3xl bg-white p-6 sm:p-8 lg:order-2">
-            <h2 className="font-display text-[26px] font-bold tracking-[-0.02em]">Escreva para nós</h2>
+            <h2 className="font-display text-[26px] font-bold tracking-[-0.02em]">{p.titulo_formulario}</h2>
             <p className="mt-1 text-[14px] text-ink-muted">As mensagens chegam em {contact.email}.</p>
             <ContactForm />
           </Reveal>

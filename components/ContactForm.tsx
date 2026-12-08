@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { contact } from "@/lib/content";
+import { contact } from "@/lib/contato";
 
 const field =
   "w-full rounded-2xl border border-ink/10 bg-paper px-4 py-3.5 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-leaf focus:bg-white";

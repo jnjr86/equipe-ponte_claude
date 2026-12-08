@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { contact } from "@/lib/content";
+import { contact } from "@/lib/contato";
 import { SocialWhatsApp } from "./Icons";
 
 /** Ícone do WhatsApp no rodapé, com menu para escolher um dos telefones. */

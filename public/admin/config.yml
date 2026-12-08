@@ -1,0 +1,267 @@
+# Painel de conteúdo da Equipe Ponte — Decap CMS
+# Documentação: https://decapcms.org/docs/configuration-options/
+#
+# Login: GitHub, via provedor OAuth da Netlify (somente colaboradores do repositório).
+# Cada edição vira um rascunho (branch + pull request) com prévia na Netlify;
+# ao clicar em "Publicar", a alteração entra na branch main e os sites são atualizados.
+
+backend:
+  name: github
+  repo: jnjr86/equipe-ponte_claude
+  # Durante os testes o painel grava na branch cms-decap. Ao publicar, trocar para: main
+  branch: cms-decap
+  base_url: https://api.netlify.com
+  site_domain: equipe-ponte-claude.netlify.app
+  commit_messages:
+    create: "Painel: cria {{collection}} “{{slug}}”"
+    update: "Painel: atualiza {{collection}} “{{slug}}”"
+    delete: "Painel: remove {{collection}} “{{slug}}”"
+    uploadMedia: "Painel: envia arquivo {{path}}"
+    deleteMedia: "Painel: remove arquivo {{path}}"
+
+# Para testar no computador: rode "npx decap-server" e abra http://localhost:3000/admin
+local_backend: true
+
+publish_mode: editorial_workflow
+show_preview_links: true
+locale: pt
+
+site_url: https://equipe-ponte-claude.netlify.app
+display_url: https://equipe-ponte-claude.netlify.app
+logo_url: /img/logo-circulo.png
+
+# Imagens enviadas pelo painel (as atuais do site já estão nesta pasta)
+media_folder: public/img
+public_folder: /img
+
+# Campos reutilizados
+x-texto: &texto
+  widget: markdown
+  modes: [rich_text]
+  buttons: [bold, link]
+  editor_components: []
+  minimal: true
+
+x-imagem: &imagem
+  widget: object
+  collapsed: false
+  fields:
+    - { label: "Imagem", name: arquivo, widget: image, choose_url: false, hint: "Use JPG ou PNG com até 2 MB e pelo menos 1400 px de largura." }
+    - { label: "Descrição da imagem (para acessibilidade)", name: descricao, widget: string, hint: "Descreva o que aparece na imagem, para pessoas com deficiência visual e para o Google." }
+    - { label: "Legenda", name: legenda, widget: string, required: false, hint: "Texto da etiqueta branca sobre a imagem. Deixe em branco para não mostrar." }
+
+x-seo: &seo
+  label: "Descrição para o Google"
+  name: descricao_seo
+  widget: text
+  hint: "Resumo curto da página que aparece nos resultados de busca (até 160 caracteres)."
+  pattern: ['^[\s\S]{20,160}$', "Escreva entre 20 e 160 caracteres."]
+
+collections:
+  # ───────────────────────────── Páginas ─────────────────────────────
+  - name: paginas
+    label: "Páginas"
+    description: "Textos e imagens de cada página do site."
+    editor: { preview: false }
+    files:
+      - name: home
+        label: "Home"
+        file: content/paginas/home.json
+        fields:
+          - *seo
+          - { label: "Obra de abertura", name: imagem, <<: *imagem }
+          - { label: "Texto", name: texto, <<: *texto, hint: "Use o botão B para negrito (fica verde nesta página) e o botão de link para levar a outra página (ex.: /oficinas)." }
+          - { label: "Assinatura", name: assinatura, <<: *texto, hint: "Use Shift + Enter para quebrar a linha." }
+
+      - name: a-equipe
+        label: "A Equipe"
+        file: content/paginas/a-equipe.json
+        fields:
+          - { label: "Título da página", name: titulo, widget: string }
+          - *seo
+          - { label: "Imagem de abertura", name: imagem, <<: *imagem }
+          - { label: "Texto de abertura", name: texto, <<: *texto }
+          - { label: "Título acima dos integrantes", name: titulo_integrantes, widget: string, hint: "Lembre de atualizar o número se a equipe mudar." }
+          - { label: "Foto da equipe", name: foto_equipe, <<: *imagem }
+          - { label: "Texto final", name: texto_final, <<: *texto }
+
+      - name: o-grupo
+        label: "O Grupo"
+        file: content/paginas/o-grupo.json
+        fields:
+          - { label: "Título da página", name: titulo, widget: string }
+          - *seo
+          - { label: "Imagem de abertura", name: imagem, <<: *imagem }
+          - { label: "Texto", name: texto, <<: *texto }
+          - { label: "Título da seção (em verde)", name: titulo_por_que, widget: string }
+          - { label: "Texto da seção", name: texto_por_que, <<: *texto }
+
+      - name: oficinas
+        label: "Oficinas (página geral)"
+        file: content/paginas/oficinas.json
+        fields:
+          - { label: "Etiqueta acima do título", name: etiqueta, widget: string, required: false }
+          - { label: "Título da página", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, <<: *texto, required: false, hint: "Use Shift + Enter para quebrar a linha." }
+          - *seo
+          - { label: "Obra de abertura", name: imagem, <<: *imagem }
+          - { label: "Título do texto", name: titulo_intro, widget: string }
+          - { label: "Texto", name: texto_intro, <<: *texto }
+          - { label: "Parágrafo em destaque (final do texto)", name: destaque, <<: *texto, required: false }
+          - { label: "Nota de rodapé", name: nota, widget: text, required: false }
+          - { label: "Referências bibliográficas", name: referencias, widget: text, required: false }
+          - { label: "Etiqueta da lista de oficinas", name: etiqueta_lista, widget: string, required: false }
+          - { label: "Título da lista de oficinas", name: titulo_lista, widget: string }
+
+      - name: textos-e-publicacoes
+        label: "Textos e publicações (página)"
+        file: content/paginas/textos-e-publicacoes.json
+        fields:
+          - { label: "Título da página", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, <<: *texto, required: false }
+          - *seo
+          - { label: "Aviso sem publicações — título", name: aviso_vazio_titulo, widget: string, hint: "Aparece enquanto nenhuma publicação estiver cadastrada." }
+          - { label: "Aviso sem publicações — texto", name: aviso_vazio_texto, widget: text }
+
+      - name: eventos-e-exposicoes
+        label: "Eventos e exposições (página)"
+        file: content/paginas/eventos-e-exposicoes.json
+        fields:
+          - { label: "Título da página", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, <<: *texto, required: false }
+          - *seo
+          - { label: "Aviso sem eventos — título", name: aviso_vazio_titulo, widget: string, hint: "Aparece enquanto nenhum evento estiver cadastrado." }
+          - { label: "Aviso sem eventos — texto", name: aviso_vazio_texto, widget: text }
+
+      - name: contato
+        label: "Contato (página)"
+        file: content/paginas/contato.json
+        fields:
+          - { label: "Título da página", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, <<: *texto, required: false, hint: "O negrito aparece em cinza escuro nesta página." }
+          - *seo
+          - { label: "Imagem", name: imagem, <<: *imagem }
+          - { label: "Título do formulário", name: titulo_formulario, widget: string }
+
+  # ───────────────────────────── Oficinas ─────────────────────────────
+  - name: oficinas
+    label: "Oficinas"
+    label_singular: "Oficina"
+    description: "As cinco oficinas. Cada uma tem sua própria página no site."
+    folder: content/oficinas
+    format: json
+    extension: json
+    create: false
+    delete: false
+    identifier_field: nome
+    summary: "{{ordem}}. {{nome}}"
+    sortable_fields: [ordem, nome]
+    editor: { preview: false }
+    fields:
+      - { label: "Nome", name: nome, widget: string }
+      - { label: "Posição na lista", name: ordem, widget: number, value_type: int, min: 1, max: 20 }
+      - { label: "Foto", name: foto, widget: image, choose_url: false, hint: "A foto aparece na proporção 4:3 (horizontal). Use pelo menos 1400 px de largura." }
+      - { label: "Descrição da foto (para acessibilidade)", name: foto_alt, widget: string }
+      - { label: "Texto", name: texto, <<: *texto }
+
+  # ───────────────────────────── Integrantes ─────────────────────────────
+  - name: integrantes
+    label: "Integrantes da equipe"
+    label_singular: "Integrante"
+    description: "Os cards com nome e função na página A Equipe."
+    folder: content/integrantes
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{nome}}"
+    identifier_field: nome
+    summary: "{{ordem}}. {{nome}}"
+    sortable_fields: [ordem, nome]
+    editor: { preview: false }
+    fields:
+      - { label: "Nome", name: nome, widget: string, hint: "As iniciais do círculo são geradas a partir do nome." }
+      - { label: "Profissão", name: profissao, widget: string, default: "Psicanalista" }
+      - { label: "Função na equipe", name: funcao, widget: string }
+      - { label: "Posição na lista", name: ordem, widget: number, value_type: int, min: 1, max: 50 }
+
+  # ───────────────────────────── Publicações ─────────────────────────────
+  - name: publicacoes
+    label: "Publicações"
+    label_singular: "Publicação"
+    description: "Textos e artigos com PDF ou link. Aparecem na página Textos e publicações, das mais recentes para as mais antigas."
+    folder: content/publicacoes
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{titulo}}"
+    identifier_field: titulo
+    summary: "{{titulo}} — {{data}}"
+    sortable_fields: [data, titulo]
+    editor: { preview: false }
+    fields:
+      - { label: "Título", name: titulo, widget: string }
+      - { label: "Autoria", name: autoria, widget: string, required: false, hint: "Ex.: Julia Fatio Vasconcelos e Manuela B.C." }
+      - { label: "Data", name: data, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+      - { label: "Resumo", name: resumo, widget: text, required: false, hint: "Duas ou três frases sobre o texto." }
+      - { label: "Arquivo PDF", name: arquivo, widget: file, required: false, choose_url: false, media_folder: /public/arquivos, public_folder: /arquivos, pattern: ['\.pdf$', "Envie um arquivo em PDF."], hint: "Envie o PDF ou preencha o link abaixo." }
+      - { label: "Link externo", name: link, widget: string, required: false, pattern: ['^https?://\S+$', "Cole um endereço completo, começando com https://"], hint: "Use se o texto estiver publicado em outro site." }
+
+  # ───────────────────────────── Eventos ─────────────────────────────
+  - name: eventos
+    label: "Eventos e exposições"
+    label_singular: "Evento"
+    description: "Aparecem na página Eventos e exposições, dos mais recentes para os mais antigos."
+    folder: content/eventos
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{year}}-{{titulo}}"
+    identifier_field: titulo
+    summary: "{{titulo}} — {{data}}"
+    sortable_fields: [data, titulo]
+    editor: { preview: false }
+    fields:
+      - { label: "Título", name: titulo, widget: string }
+      - { label: "Data", name: data, widget: datetime, time_format: false, date_format: "DD/MM/YYYY", format: "YYYY-MM-DD" }
+      - { label: "Local", name: local, widget: string, required: false }
+      - { label: "Descrição", name: descricao, <<: *texto, required: false }
+      - { label: "Imagem", name: imagem, widget: image, required: false, choose_url: false, hint: "Aparece na proporção 4:3 (horizontal)." }
+      - { label: "Descrição da imagem (para acessibilidade)", name: imagem_alt, widget: string, required: false }
+
+  # ───────────────────────────── Configurações ─────────────────────────────
+  - name: configuracoes
+    label: "Configurações"
+    description: "Informações que aparecem em várias páginas (rodapé, contato, WhatsApp)."
+    editor: { preview: false }
+    files:
+      - name: contato
+        label: "Informações de contato"
+        file: content/configuracoes/contato.json
+        fields:
+          - { label: "E-mail", name: email, widget: string, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Digite um e-mail válido."] }
+          - { label: "Endereço", name: endereco, widget: string, hint: "Ex.: Rua Paris, 656 – Sumaré" }
+          - { label: "CEP e cidade", name: cep, widget: string }
+          - { label: "Como chegar", name: como_chegar, widget: string }
+          - { label: "Endereço no rodapé", name: endereco_rodape, widget: string }
+          - { label: "Endereço para o mapa", name: endereco_mapa, widget: string, hint: "Endereço completo usado no mapa do Google, com cidade, estado e CEP." }
+          - label: "Telefones (WhatsApp)"
+            name: telefones
+            widget: list
+            min: 1
+            max: 4
+            summary: "{{fields.numero}}"
+            fields:
+              - { label: "Número", name: numero, widget: string, pattern: ['^\(\d{2}\) \d{4,5}-\d{4}$', "Use o formato (11) 98769-8769."], hint: "O link do WhatsApp é criado a partir do número." }
+          - { label: "Facebook", name: facebook, widget: string, pattern: ['^https://(www\.)?facebook\.com/\S+$', "Cole o endereço completo da página do Facebook."] }
+          - { label: "Instagram", name: instagram, widget: string, pattern: ['^https://(www\.)?instagram\.com/\S+$', "Cole o endereço completo do perfil do Instagram."] }
+
+      - name: bloco-fale-conosco
+        label: "Bloco “Fale conosco”"
+        file: content/configuracoes/bloco-fale-conosco.json
+        fields:
+          - { label: "Título", name: titulo, widget: string }
+          - { label: "Texto", name: texto, widget: text }
+          - { label: "Texto do botão", name: botao, widget: string }
